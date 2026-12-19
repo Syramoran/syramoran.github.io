@@ -1,0 +1,120 @@
+/* Escritorio: margen derecho, centrado en vertical, alineado a la derecha, sin fondo */
+.nav-lateral {
+  position: fixed;
+  top: 50%;
+  right: max(var(--pad), env(safe-area-inset-right, 0px));
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font: 400 clamp(24px, 2.8vw, 42px)/1.08 "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -.025em;
+}
+.nav-lateral a {
+  color: color-mix(in srgb, var(--ink) 50%, transparent);   /* inactivos: mismo color a media opacidad */
+  text-decoration: none;
+  padding: .04em 0;
+  transition: color .2s;
+}
+.nav-lateral a:hover,
+.nav-lateral a:focus-visible { color: var(--ink); }
+.nav-lateral a[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: .06em;
+  text-underline-offset: .12em;
+}
+.nav-lateral a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* Celular: centrado, más chico y con los inactivos más visibles */
+@media (max-width: 700px) {
+  .nav-lateral {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    align-items: center;
+    font-size: clamp(22px, 3.2vw, 30px);
+  }
+  .nav-lateral a {
+    color: color-mix(in srgb, var(--ink) 72%, transparent);
+    padding: .08em 0;
+  }
+
+  /* ---------- Fuera del inicio: menú a pantalla completa tras el botón ---------- */
+  .nav-lateral.nav-lateral--colapsable {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    justify-content: center;
+    gap: .2em;
+    font-size: clamp(32px, 9vw, 44px);
+    background: rgba(28, 15, 12, .94);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    view-transition-name: none;       /* no participa de la transición entre páginas */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility 0s linear .3s;
+  }
+  .nav-lateral.nav-lateral--colapsable.is-abierto {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .3s ease;
+  }
+  /* Los links entran uno detrás de otro */
+  .nav-lateral--colapsable a {
+    translate: 0 12px;
+    opacity: 0;
+    transition: color .2s, translate .45s cubic-bezier(.2, .8, .2, 1), opacity .45s ease;
+  }
+  .nav-lateral--colapsable.is-abierto a {
+    translate: 0 0;
+    opacity: 1;
+    transition-delay: 0s, calc(.06s * var(--i) + .08s), calc(.06s * var(--i) + .08s);
+  }
+
+  /* Botón de 3 rayas */
+  .nav-toggle {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top, 0px));
+    right: max(16px, env(safe-area-inset-right, 0px));
+    z-index: 60;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #901432;
+    cursor: pointer;
+    view-transition-name: menu-boton;   /* queda quieto al cambiar de página */
+  }
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ink);
+    transition: translate .3s ease, rotate .3s ease, opacity .2s ease;
+  }
+  /* Abierto: las rayas forman una X */
+  .nav-toggle.is-abierto span:nth-child(1) { translate: 0 7px; rotate: 45deg; }
+  .nav-toggle.is-abierto span:nth-child(2) { opacity: 0; }
+  .nav-toggle.is-abierto span:nth-child(3) { translate: 0 -7px; rotate: -45deg; }
+  .nav-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+}
+
+/* En pantallas grandes el botón no existe */
+@media (min-width: 701px) {
+  .nav-toggle { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-lateral a,
+  .nav-lateral--colapsable a,
+  .nav-toggle span { transition: none; }
+}

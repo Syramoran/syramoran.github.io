@@ -1,0 +1,32 @@
+.placeholder {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 48px;
+  padding: var(--pad);
+  color: var(--ink);
+}
+
+.placeholder__body {
+  max-width: 40ch;
+}
+
+.placeholder h1 {
+  margin: 0 0 .2em;
+  font: 500 clamp(48px, 8vw, 120px)/.9 "MuseoModerno", sans-serif;
+}
+
+.placeholder p {
+  margin: 0;
+  font: 400 clamp(18px, 1.6vw, 22px)/1.4 "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.placeholder a { color: var(--ink); }
+
+/* En escritorio el nav es fixed a la derecha: el texto queda a la izquierda */
+@media (min-width: 701px) {
+  .placeholder { place-items: center start; }
+}

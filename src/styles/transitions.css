@@ -1,0 +1,50 @@
+/* ============================================================
+   Transición entre páginas (View Transitions API)
+   La página nueva se despliega desde un costado y tapa a la vieja,
+   que retrocede un poco y se oscurece. El menú queda quieto.
+   ============================================================ */
+
+:root {
+  --vt-duration: .7s;
+  --vt-ease: cubic-bezier(.77, 0, .18, 1);
+}
+
+/* El menú tiene su propia capa: no se desliza con la página */
+.nav-lateral { view-transition-name: nav; }
+
+::view-transition-group(root) { animation-duration: var(--vt-duration); }
+
+/* Página que sale: se corre un poco y se oscurece */
+::view-transition-old(root) {
+  animation: vt-out var(--vt-duration) var(--vt-ease) both;
+}
+/* Página que entra: se despliega desde la derecha, por encima */
+::view-transition-new(root) {
+  animation: vt-in var(--vt-duration) var(--vt-ease) both;
+  z-index: 1;
+}
+
+/* Subiendo en el menú: todo al revés */
+html[data-nav-dir="back"]::view-transition-old(root) { animation-name: vt-out-back; }
+html[data-nav-dir="back"]::view-transition-new(root) { animation-name: vt-in-back; }
+
+/* El menú solo se acomoda (en celular cambia de lugar entre páginas) */
+::view-transition-group(nav) { animation-duration: var(--vt-duration); animation-timing-function: var(--vt-ease); z-index: 2; }
+
+@keyframes vt-in       { from { clip-path: inset(0 0 0 100%); transform: translateX(8%); } to { clip-path: inset(0); transform: none; } }
+@keyframes vt-in-back  { from { clip-path: inset(0 100% 0 0); transform: translateX(-8%); } to { clip-path: inset(0); transform: none; } }
+@keyframes vt-out      { to { transform: translateX(-12%); filter: brightness(.35); } }
+@keyframes vt-out-back { to { transform: translateX(12%);  filter: brightness(.35); } }
+
+/* Si la persona pidió menos movimiento: un fundido corto */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  html[data-nav-dir]::view-transition-old(root),
+  html[data-nav-dir]::view-transition-new(root) {
+    animation: vt-fade .2s ease both;
+  }
+  ::view-transition-old(root) { animation-direction: reverse; }
+  ::view-transition-group(nav) { animation-duration: 0s; }
+  @keyframes vt-fade { from { opacity: 0; } to { opacity: 1; } }
+}

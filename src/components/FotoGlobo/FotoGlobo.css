@@ -1,0 +1,96 @@
+.foto-globo {
+  --gx: 50%;
+  --gy: 50%;
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  border-radius: 4px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.foto-globo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--encuadre, 50% 50%);   /* cada página puede centrar la cara */
+  display: block;
+  /* Acercamiento fijo dentro del marco, hacia el punto del encuadre */
+  scale: var(--zoom, 1);
+  transform-origin: var(--encuadre, 50% 50%);
+  user-select: none;
+}
+
+/* ---------- Píldoras ----------
+   .foto-globo__globo es un punto invisible que sigue al cursor;
+   las píldoras se apoyan en él (por la esquina de abajo) y se abren/cierran solas. */
+.foto-globo__globo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  translate: calc(var(--gx) + 12px) calc(var(--gy) - 8px);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.foto-globo:hover .foto-globo__globo { opacity: 1; }
+.foto-globo--izq .foto-globo__globo {
+  translate: calc(var(--gx) - 12px) calc(var(--gy) - 8px);
+}
+
+.foto-globo__pildora {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: .45em .9em .5em;
+  border-radius: 999px;
+  background: var(--globo-fondo, #901432);
+  color: #fff;
+  font: 500 clamp(13px, 1vw, 16px)/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  white-space: pre;
+  transform-origin: 0 100%;
+  animation: pildora-abre .5s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.foto-globo--izq .foto-globo__pildora {
+  left: auto;
+  right: 0;
+  transform-origin: 100% 100%;
+}
+/* La anterior se cierra y desaparece */
+.foto-globo__pildora--sale {
+  animation: pildora-cierra .3s cubic-bezier(.5, 0, .75, 0) both;
+}
+
+@keyframes pildora-abre {
+  from { scale: .2; opacity: 0; }
+  to   { scale: 1;  opacity: 1; }
+}
+@keyframes pildora-cierra {
+  from { scale: 1;  opacity: 1; }
+  to   { scale: .2; opacity: 0; }
+}
+
+/* Táctil: no hay hover, las píldoras quedan abajo a la izquierda de la foto */
+@media (hover: none) {
+  .foto-globo__globo,
+  .foto-globo:hover .foto-globo__globo,
+  .foto-globo--izq .foto-globo__globo {
+    opacity: 1;
+    top: auto;
+    bottom: 14px;
+    translate: 14px 0;
+  }
+  .foto-globo--izq .foto-globo__pildora {
+    left: 0;
+    right: auto;
+    transform-origin: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto-globo__pildora { animation: none; }
+  .foto-globo__pildora--sale { display: none; }
+}

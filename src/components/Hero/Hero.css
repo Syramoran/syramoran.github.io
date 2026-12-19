@@ -1,0 +1,41 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  /* Fallback si no hay WebGL2: la foto como fondo normal */
+  background: #2a1410 url("../../assets/fondo-verde.webp") center / cover no-repeat;
+  display: grid;
+  place-items: center;   /* en celular el nav queda centrado en el hero */
+}
+.hero > :not(canvas) { z-index: 1; }
+
+/* ---------- Iniciales SM ---------- */
+.hero .marca {
+  position: absolute;
+  left: max(var(--pad), env(safe-area-inset-left, 0px));
+  bottom: clamp(24px, 6vh, 72px);
+  z-index: 5;
+  margin: 0;
+  font: 500 clamp(64px, 10vw, 150px)/.9 "MuseoModerno", sans-serif;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  pointer-events: none;           /* deja pasar el cursor a la red */
+}
+
+/* Sombra suave detrás del nav y de las iniciales para que se lean sobre la foto */
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(55% 80% at 100% 50%, rgba(24,8,14,.6), transparent 75%),
+    radial-gradient(55% 55% at 0% 100%, rgba(24,8,14,.45), transparent 70%);
+}
+
+@media (max-width: 700px) {
+  .hero .marca { left: 0; right: 0; text-align: center; font-size: clamp(64px, 22vw, 104px); }
+  .hero::after {
+    background:
+      radial-gradient(90% 45% at 50% 50%, rgba(24,8,14,.38), transparent 75%),
+      linear-gradient(to top, rgba(24,8,14,.45), transparent 35%);
+  }
+}

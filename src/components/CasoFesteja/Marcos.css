@@ -1,0 +1,41 @@
+/* Marcos de celular (se usan en el caso y en la tarjeta de /trabajos) */
+.tel {
+  position: relative;
+  aspect-ratio: 390 / 844;
+  border-radius: 13% / 6%;
+  background: linear-gradient(145deg, #3a3330, #141110 60%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .06) inset,
+    0 30px 60px -20px rgba(45, 20, 10, .45),
+    0 12px 24px -12px rgba(45, 20, 10, .35);
+}
+.tel__pantalla { position: absolute; inset: 1.48% 3.2%; overflow: hidden; border-radius: 10.5% / 4.9%; background: #fff; }
+.tel__pantalla img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.tel__isla { position: absolute; top: 2.9%; left: 50%; width: 25%; height: 2.7%; translate: -50% 0; border-radius: 999px; background: #0c0a09; }
+
+/* Celular que recorre una invitación completa (lo mueve Telefono con JS) */
+.tel--desplazar .tel__pantalla { cursor: grab; touch-action: pan-x; }
+.tel--desplazar .tel__pantalla:active { cursor: grabbing; }
+.tel--desplazar .tel__pantalla img { position: absolute; inset: 0 0 auto 0; height: auto; will-change: transform; }
+
+
+
+/* Tres celulares superpuestos */
+.tres-tel {
+  --w: clamp(190px, 21vw, 320px);
+  position: relative;
+  height: calc(var(--w) * 2.16 + 40px);
+  display: grid;
+  place-items: center;
+}
+.tres-tel .tel { position: absolute; width: var(--w); }
+.tres-tel__centro { z-index: 3; animation: flotar 7s ease-in-out infinite; }
+.tres-tel__izq { z-index: 2; transform: translateX(-64%) translateY(5%) rotate(-9deg) scale(.88); animation: flotar-izq 8s ease-in-out infinite; }
+.tres-tel__der { z-index: 2; transform: translateX(64%) translateY(5%) rotate(9deg) scale(.88); animation: flotar-der 9s ease-in-out infinite; }
+@keyframes flotar { 50% { translate: 0 -10px; } }
+@keyframes flotar-izq { 50% { translate: 0 8px; } }
+@keyframes flotar-der { 50% { translate: 0 -6px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tres-tel .tel { animation: none; }
+}

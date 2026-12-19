@@ -1,0 +1,125 @@
+.conoceme {
+  --nav-w: clamp(150px, 15vw, 240px);   /* lugar que ocupa el menú a la derecha */
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--fondo, #5a6e2b);   /* si no hay WebGL queda el color liso */
+  color: var(--ink);
+  display: grid;
+  align-items: center;
+}
+
+
+.conoceme__contenido {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(220px, 26vw) minmax(0, 34rem);
+  gap: 0;                 /* foto y panel pegados: un solo bloque */
+  align-items: stretch;   /* la foto toma la altura del panel */
+  align-self: center;
+  justify-content: start;
+  padding: clamp(40px, 8vh, 96px) calc(var(--pad) + var(--nav-w)) clamp(40px, 8vh, 96px) var(--pad);
+  pointer-events: none;   /* deja que el cursor llegue a la malla... */
+}
+.conoceme__contenido > * { pointer-events: auto; }   /* ...salvo sobre la foto y el texto */
+
+/* Panel liso detrás del texto: la malla no pasa por acá, así se lee bien.
+   Va por encima de la foto, que sale desde atrás. */
+.conoceme__texto {
+  position: relative;
+  z-index: 2;
+  background: var(--fondo, #5a6e2b);
+  padding: clamp(28px, 3.2vw, 52px);
+  border-radius: 0 4px 4px 0;
+  /* alto mínimo para que la foto, que toma este alto, no quede achatada */
+  min-height: clamp(380px, 58vh, 540px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ---------- Foto: pegada al panel, sale desde atrás ---------- */
+.conoceme .foto-globo {
+  z-index: 1;
+  aspect-ratio: auto;           /* el alto lo marca el panel */
+  border-radius: 4px 0 0 4px;
+  --encuadre: 58% 52%;          /* centra la cara en la foto */
+  --zoom: 1.3;              /* cuánto se agranda la foto dentro del marco */
+  animation: foto-sale 1.1s cubic-bezier(.16, 1, .3, 1) .45s both;
+}
+
+/* Empieza escondida detrás del panel y se desliza hacia la izquierda */
+@keyframes foto-sale {
+  from { translate: 100% 0; }
+  to   { translate: 0 0; }
+}
+
+/* Título en la misma letra que las iniciales SM del inicio */
+.conoceme h1 {
+  margin: 0 0 1.2rem;
+  font: italic 500 clamp(44px, 4.6vw, 76px)/.95 "MuseoModerno", sans-serif;
+  letter-spacing: -.01em;
+}
+
+.conoceme__bajada {
+  margin: 0 0 1em;
+  max-width: 38ch;
+  font: 400 clamp(16px, 1.2vw, 20px)/1.55 "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+  text-wrap: pretty;
+}
+/* ---------- Links a redes: texto con subrayado blanco ---------- */
+.conoceme__links {
+  list-style: none;
+  margin: 1.8rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+}
+.conoceme__links a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: #fff;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
+  font: 400 16px/1.2 "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  transition: text-underline-offset .2s;
+}
+.conoceme__links a:hover { text-underline-offset: .4em; }
+.conoceme__links a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* Tablet: el menú sigue a la derecha, la foto se achica */
+@media (max-width: 1000px) {
+  .conoceme__contenido { grid-template-columns: minmax(180px, 30vw) minmax(0, 1fr); }
+}
+
+/* Celular: menú arriba, foto y texto apilados */
+@media (max-width: 700px) {
+  .conoceme {
+    align-items: start;
+    padding-top: 84px;   /* lugar para el botón del menú */
+    gap: 32px;
+  }
+  .conoceme__contenido {
+    grid-template-columns: 1fr;
+    padding: 0 24px 56px;
+  }
+  /* En celular la foto queda arriba del panel y sale hacia arriba desde atrás */
+  .conoceme .foto-globo {
+    aspect-ratio: 1;
+    border-radius: 4px 4px 0 0;
+    animation-name: foto-sale-arriba;
+  }
+  .conoceme__texto { padding: 24px 20px; border-radius: 0 0 4px 4px; min-height: 0; }
+}
+@keyframes foto-sale-arriba {
+  from { translate: 0 100%; }
+  to   { translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conoceme .foto-globo { animation: none; }
+}

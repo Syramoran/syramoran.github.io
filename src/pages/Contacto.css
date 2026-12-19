@@ -1,0 +1,175 @@
+.contacto {
+  --nav-w: clamp(150px, 15vw, 240px);   /* lugar que ocupa el menú a la derecha */
+  --texto: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--fondo, #6b1a2b);   /* si no hay WebGL queda el color liso */
+  color: var(--ink);
+  display: grid;
+  align-items: center;
+}
+
+.contacto__contenido {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-content: start;
+  padding: clamp(40px, 8vh, 96px) calc(var(--pad) + var(--nav-w)) clamp(40px, 8vh, 96px) var(--pad);
+  pointer-events: none;   /* deja que el cursor llegue a la malla... */
+}
+.contacto__contenido > * { pointer-events: auto; }   /* ...salvo sobre el panel */
+
+/* Panel liso: la malla no pasa por acá, así se lee bien */
+.contacto__panel {
+  width: min(100%, 34rem);
+  background: var(--fondo, #6b1a2b);
+  padding: clamp(28px, 3.2vw, 52px);
+  border-radius: 4px;
+  animation: contacto-entra .9s cubic-bezier(.16, 1, .3, 1) .2s both;
+}
+@keyframes contacto-entra {
+  from { opacity: 0; translate: 0 24px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* Título en la misma letra que las iniciales SM del inicio */
+.contacto h1 {
+  margin: 0 0 .8rem;
+  font: italic 500 clamp(44px, 4.6vw, 76px)/.95 "MuseoModerno", sans-serif;
+  letter-spacing: -.01em;
+}
+
+.contacto__bajada {
+  margin: 0 0 1.8rem;
+  max-width: 38ch;
+  font: 400 clamp(16px, 1.2vw, 20px)/1.55 var(--texto);
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+  text-wrap: pretty;
+}
+
+/* ---------- Formulario ---------- */
+.contacto__form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.contacto__campo {
+  display: grid;
+  gap: .45rem;
+}
+.contacto__campo span {
+  font: 500 13px/1 var(--texto);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.contacto__campo input,
+.contacto__campo textarea {
+  width: 100%;
+  padding: .8em .95em;
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, #000 16%, transparent);
+  color: var(--ink);
+  font: 400 16px/1.45 var(--texto);
+  transition: border-color .2s, background-color .2s;
+}
+.contacto__campo textarea {
+  resize: vertical;
+  min-height: 7.5em;
+}
+.contacto__campo input::placeholder,
+.contacto__campo textarea::placeholder {
+  color: color-mix(in srgb, var(--ink) 42%, transparent);
+}
+.contacto__campo input:hover,
+.contacto__campo textarea:hover {
+  border-color: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+.contacto__campo input:focus,
+.contacto__campo textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  background: color-mix(in srgb, #000 24%, transparent);
+}
+
+/* Botón principal: fondo claro, texto del color del panel */
+.contacto__enviar {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  margin-top: .4rem;
+  padding: .85em 1.4em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--fondo, #6b1a2b);
+  font: 500 16px/1 var(--texto);
+  cursor: pointer;
+  transition: translate .2s, box-shadow .2s;
+}
+.contacto__enviar:hover {
+  translate: 0 -2px;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .5);
+}
+.contacto__enviar:active { translate: 0 0; box-shadow: none; }
+.contacto__enviar:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* ---------- Correo y LinkedIn ---------- */
+.contacto__otros {
+  margin-top: 2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.contacto__otros p {
+  margin: 0 0 .9rem;
+  font: 400 14px/1.2 var(--texto);
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+.contacto__otros ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+}
+
+.contacto__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  padding: .7em 1.2em;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font: 400 15px/1 var(--texto);
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.contacto__boton:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--fondo, #6b1a2b);
+}
+.contacto__boton:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* Celular: menú arriba, panel a lo ancho */
+@media (max-width: 700px) {
+  .contacto {
+    align-items: start;
+    padding-top: 84px;   /* lugar para el botón del menú */
+  }
+  .contacto__contenido { padding: 0 24px 56px; justify-content: stretch; }
+  .contacto__panel { width: 100%; padding: 24px 20px; }
+  .contacto__enviar { justify-self: stretch; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contacto__panel { animation: none; }
+  .contacto__enviar, .contacto__boton { transition: none; }
+}
