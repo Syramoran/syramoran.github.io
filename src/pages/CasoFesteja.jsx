@@ -14,10 +14,6 @@ import modCuenta from '../assets/festeja/mod-cuenta.webp';
 import modLugares from '../assets/festeja/mod-lugares.webp';
 import modInfo from '../assets/festeja/mod-info.webp';
 import galeria from '../assets/festeja/galeria.webp';
-import v1Clases from '../assets/festeja/v1-clases.webp';
-import v1Er from '../assets/festeja/v1-er.webp';
-import v1Pedido from '../assets/festeja/v1-pedido.webp';
-import v1Invitado from '../assets/festeja/v1-invitado.webp';
 import bodaClasica from '../assets/festeja/inv-boda-clasica.webp';
 import bodaModerna from '../assets/festeja/inv-boda-moderna.webp';
 import bodaRustica from '../assets/festeja/inv-boda-rustica.webp';
@@ -32,6 +28,7 @@ import wizEvento from '../assets/festeja/wiz-evento.webp';
 import wizExtras from '../assets/festeja/wiz-extras.webp';
 import asistentes from '../assets/festeja/asistentes.webp';
 import asistentesMovil from '../assets/festeja/asistentes-m.webp';
+import fotoDocumentacion from '../assets/festeja/fotos/documentacion.jpg';
 import './CasoFesteja.css';
 
 // ─── Fotos que faltan ────────────────────────────────────────────────────────
@@ -39,7 +36,7 @@ import './CasoFesteja.css';
 // (por ejemplo `import fotoDocs from '../assets/festeja/fotos/documentacion.jpg'`)
 // y reemplazá el null por la variable. El lugar reservado se cambia solo por la foto.
 const FOTOS = {
-  documentacion: null,   // papeles impresos con la documentación
+  documentacion: fotoDocumentacion,   // papeles impresos con la documentación
   figmaTemplates: null,  // exploración de las templates en Figma
   figmaWizard: null,     // exploración del wizard en Figma
   syra: null,            // vos con Festejá
@@ -47,12 +44,6 @@ const FOTOS = {
 
 // ─── Contenido ───────────────────────────────────────────────────────────────
 // Recortes de los primeros modelados (diagramas de la documentación v1)
-const PRIMERAS_VERSIONES = [
-  { src: v1Er, alt: 'Primer diagrama entidad-relación' },
-  { src: v1Pedido, alt: 'Diagrama de actividad del pedido del anfitrión' },
-  { src: v1Clases, alt: 'Primer diagrama de clases' },
-  { src: v1Invitado, alt: 'Diagrama de actividad de la experiencia del invitado' },
-];
 
 const MODULOS = [
   { tipo: 'confirmacion', nombre: 'Confirmación de asistencia', texto: 'Cada invitado o familia confirma desde su propio link.', imagen: modRsvp },
@@ -272,17 +263,6 @@ export default function CasoFesteja() {
             ahí sus datos, módulos, usuarios y procesos.
           </p>
 
-          <figure className="cs-collage" data-revelar>
-            <div className="cs-collage__hojas" aria-hidden="true">
-              {PRIMERAS_VERSIONES.map((h, i) => (
-                <img key={h.alt} src={h.src} alt="" loading="lazy" decoding="async" className={`cs-collage__hoja cs-collage__hoja--${i + 1}`} />
-              ))}
-            </div>
-            <figcaption>
-              <span>Primeras versiones</span>
-              Los primeros modelados: diagramas de clases, entidad-relación y flujos de actividad.
-            </figcaption>
-          </figure>
         </div>
       </section>
 
