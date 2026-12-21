@@ -70,7 +70,7 @@ export function QrDecorativo({ className = '' }) {
 
 /** Pila de documentos de la etapa de planificación. */
 export function Documentos() {
-  const docs = ['Modelo de negocio', 'Requerimientos (SRS)', 'Flujos de usuario', 'Modelo de datos', 'Diseño de API', 'Arquitectura'];
+  const docs = ['Modelo de negocio', 'Requerimientos', 'Flujos de usuario', 'Modelo de datos', 'Diseño de API'];
   return (
     <ul className="documentos" aria-label="Documentación del proyecto">
       {docs.map((d, i) => (

@@ -240,7 +240,7 @@ export default function CasoFesteja() {
             <p className="cs-parrafo" data-revelar>
               Antes de escribir código, trabajé sobre la viabilidad del negocio y el análisis de la
               competencia. Después traduje esa investigación en documentación concreta: modelo de
-              negocio, especificación de requerimientos (SRS), flujos de usuario, modelado de datos,
+              negocio, especificación de requerimientos, flujos de usuario, modelado de datos,
               diseño de API y diagramas de arquitectura.
             </p>
             <div data-revelar><Documentos /></div>
@@ -306,7 +306,7 @@ export default function CasoFesteja() {
       {/* ─── 05 Experiencia de usuario ───────────────────────────── */}
       <section className="cs-seccion cs-seccion--crema" aria-labelledby="cs-ux">
         <div className="cs-contenedor">
-          <Encabezado titulo="Experiencia de usuario: simplificar el proceso" id="cs-ux" />
+          <Encabezado titulo="Experiencia de usuario" id="cs-ux" />
           <div className="cs-dos-columnas">
             <p className="cs-parrafo" data-revelar>
               También trabajé junto a Agostina en la experiencia y la interfaz del wizard de
@@ -409,8 +409,7 @@ export default function CasoFesteja() {
             </p>
             <p className="cs-parrafo" data-revelar>
               Pero también fue una decisión personal. Es un proyecto en el que creo profundamente y
-              por el que decidí dejar mi trabajo anterior para apostar por construir algo propio. Más
-              que un ejercicio técnico, Festejá es el proyecto que me impulsó a dar ese paso.
+              por el que decidí dejar mi trabajo anterior para apostar por construir algo propio. Festejá es el proyecto que me impulsó a dar ese paso.
             </p>
           </div>
           <FotoPendiente
