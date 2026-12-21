@@ -29,6 +29,7 @@ import wizExtras from '../assets/festeja/wiz-extras.webp';
 import asistentes from '../assets/festeja/asistentes.webp';
 import asistentesMovil from '../assets/festeja/asistentes-m.webp';
 import fotoDocumentacion from '../assets/festeja/fotos/documentacion.jpg';
+import fotoFigmaTemplates from '../assets/festeja/fotos/figma-templates.png';
 import './CasoFesteja.css';
 
 // ─── Fotos que faltan ────────────────────────────────────────────────────────
@@ -37,7 +38,7 @@ import './CasoFesteja.css';
 // y reemplazá el null por la variable. El lugar reservado se cambia solo por la foto.
 const FOTOS = {
   documentacion: fotoDocumentacion,   // papeles impresos con la documentación
-  figmaTemplates: null,  // exploración de las templates en Figma
+  figmaTemplates: fotoFigmaTemplates,  // exploración de las templates en Figma
   figmaWizard: null,     // exploración del wizard en Figma
   syra: null,            // vos con Festejá
 };
