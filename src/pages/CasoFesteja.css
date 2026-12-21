@@ -120,6 +120,28 @@
 }
 .cs-dos-columnas--centro { align-items: center; margin-top: clamp(64px, 8vw, 120px); }
 .cs-dos-columnas--texto { margin-top: clamp(56px, 7vw, 96px); }
+/* Sección con imagen de fondo y capa oscura semitransparente */
+.cs-seccion--imagen {
+  background-color: var(--oscuro);
+  background-size: cover;
+  background-position: center;
+  color: var(--texto-claro);
+  isolation: isolate;
+}
+.cs-seccion--imagen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* sombra de izquierda a derecha + capa oscura base */
+  background:
+    linear-gradient(to right, rgba(28, 15, 12, .95) 0%, rgba(28, 15, 12, .7) 60%, rgba(28, 15, 12, 0) 100%),
+    rgba(28, 15, 12, .5);
+}
+.cs-dos-columnas--diseno { margin-top: clamp(40px, 5vw, 72px); }
+/* Imagen completa (sin recorte) y de tamaño contenido */
+.cs-foto-completa { max-width: 420px; margin-inline: auto; aspect-ratio: auto !important; }
+.cs-foto-completa img { height: auto; object-fit: contain; display: block; }
 .cs-foto-ancha { margin: clamp(56px, 7vw, 96px) 0 0; }
 
 /* ---------- Portada ---------- */

@@ -29,7 +29,7 @@ import wizExtras from '../assets/festeja/wiz-extras.webp';
 import asistentes from '../assets/festeja/asistentes.webp';
 import asistentesMovil from '../assets/festeja/asistentes-m.webp';
 import fotoDocumentacion from '../assets/festeja/fotos/documentacion.jpg';
-import fotoFigmaTemplates from '../assets/festeja/fotos/figma-templates.png';
+import fotoFigmaTemplates from '../assets/festeja/fotos/figma-templates-recorte2.jpg';
 import './CasoFesteja.css';
 
 // ─── Fotos que faltan ────────────────────────────────────────────────────────
@@ -268,7 +268,11 @@ export default function CasoFesteja() {
       </section>
 
       {/* ─── 04 Diseño de las invitaciones ───────────────────────── */}
-      <section className="cs-seccion cs-seccion--champan" aria-labelledby="cs-diseno">
+      <section
+        className="cs-seccion cs-seccion--imagen"
+        aria-labelledby="cs-diseno"
+        style={{ backgroundImage: `url(${FOTOS.figmaTemplates})` }}
+      >
         <div className="cs-contenedor">
           <Encabezado titulo="Diseño de las invitaciones" id="cs-diseno" />
           <p className="cs-parrafo cs-parrafo--solo" data-revelar>
@@ -277,14 +281,6 @@ export default function CasoFesteja() {
             bodas, quinceañeras y cumpleaños: tres propuestas por categoría, cada una con una
             estética, recursos gráficos e ilustraciones propias.
           </p>
-          <FotoPendiente
-            src={FOTOS.figmaTemplates}
-            alt="Exploración de las templates en Figma"
-            titulo="Exploración de las templates en Figma"
-            detalle="Captura del lienzo con las variantes, paletas e ilustraciones."
-            ratio="16 / 9"
-            className="cs-foto-ancha"
-          />
         </div>
       </section>
 
