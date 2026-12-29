@@ -28,8 +28,9 @@ import wizEvento from '../assets/festeja/wiz-evento.webp';
 import wizExtras from '../assets/festeja/wiz-extras.webp';
 import asistentes from '../assets/festeja/asistentes.webp';
 import asistentesMovil from '../assets/festeja/asistentes-m.webp';
-import fotoDocumentacion from '../assets/festeja/fotos/documentacion.jpg';
+import fotoDocumentacion from '../assets/festeja/fotos/documentacion-laptop.webp';
 import fotoFigmaTemplates from '../assets/festeja/fotos/figma-templates-recorte2.jpg';
+import fotoSyra from '../assets/festeja/fotos/vos-con-festeja.webp';
 import './CasoFesteja.css';
 
 // ─── Fotos que faltan ────────────────────────────────────────────────────────
@@ -40,7 +41,7 @@ const FOTOS = {
   documentacion: fotoDocumentacion,   // papeles impresos con la documentación
   figmaTemplates: fotoFigmaTemplates,  // exploración de las templates en Figma
   figmaWizard: null,     // exploración del wizard en Figma
-  syra: null,            // vos con Festejá
+  syra: fotoSyra,        // vos con Festejá
 };
 
 // ─── Contenido ───────────────────────────────────────────────────────────────
@@ -310,13 +311,6 @@ export default function CasoFesteja() {
               creación. Revisamos el recorrido desde la primera versión del MVP y fuimos
               simplificando pasos, reorganizando decisiones y eliminando fricciones innecesarias.
             </p>
-            <FotoPendiente
-              src={FOTOS.figmaWizard}
-              alt="Exploración del wizard en Figma"
-              titulo="Exploración del wizard en Figma"
-              detalle="Flujos o pantallas comparadas (antes / después)."
-              ratio="4 / 3"
-            />
           </div>
 
           <div className="cs-wizard" data-revelar>
