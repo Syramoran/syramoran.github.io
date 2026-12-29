@@ -2,7 +2,7 @@ import Nav from '../components/Nav/Nav.jsx';
 import Malla from '../components/Malla/Malla.jsx';
 import FotoGlobo from '../components/FotoGlobo/FotoGlobo.jsx';
 import { texturaGranulada } from '../components/Malla/texturaGranulada.js';
-import foto from '../assets/foto-syra-2.jpg';
+import foto from '../assets/foto-syra-3.webp';
 import './Conoceme.css';
 
 // Color del fondo y de la malla de esta sección
