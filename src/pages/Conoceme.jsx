@@ -9,7 +9,7 @@ import './Conoceme.css';
 const COLOR_FONDO = '#5a6e2b';
 
 // Links de abajo del texto. Los que tienen `descarga` bajan un archivo en vez de abrir otra pestaña.
-// El CV va en public/cv-tecnico.pdf (cuando lo tengas, ponelo ahí con ese nombre).
+// El CV está en public/cv-tecnico.pdf (para actualizarlo, reemplazá ese archivo).
 const LINKS = [
   { nombre: 'LinkedIn', url: 'https://www.linkedin.com/in/syramoran/' },
   { nombre: 'GitHub', url: 'https://github.com/syramoran' },
